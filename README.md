@@ -1,5 +1,36 @@
-![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/francoisgn/activity-cheatmap?utm_source=oss&utm_medium=github&utm_campaign=francoisgn%2Factivity-cheatmap&labelColor=171717&color=FF570A&link=https%3A%2F%2Fcoderabbit.ai&label=CodeRabbit+Reviews)
-# activity-cheatmap
+<!-- readme:banner slot: docs/assets/header.png (2560x720) to be made, house-style §2. Until then the README starts at the title. -->
+<!--
+<p align="center">
+  <img src="docs/assets/header.png" width="100%" alt="activity-cheatmap banner: a GitHub contribution graph drawn as pixel art">
+</p>
+-->
+
+<h1 align="center">activity-cheatmap</h1>
+
+<p align="center">
+  <strong>Draw patterns on your GitHub contribution graph with backdated commits: gradients, weekly rhythms, shapes, text and pixel art.</strong><br>
+  <sub>interactive menu · live before/after preview · local <code>git fast-import</code> · throttled incremental pushes · pure Python</sub>
+</p>
+
+<p align="center">
+  <a href="https://buymeacoffee.com/francoisgn"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-FFDD00?logo=buymeacoffee&amp;logoColor=black"></a>
+</p>
+
+<p align="center"><sub>English &nbsp;|&nbsp; license <a href="LICENSE">PolyForm Strict 1.0.0</a></sub></p>
+
+<p align="center">
+  <a href=".github/workflows/ci.yml"><img alt="CI" src="https://github.com/francoisgn/activity-cheatmap/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="pyproject.toml"><img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&amp;logoColor=white"></a>
+  <a href="LICENSE"><img alt="license PolyForm Strict 1.0.0" src="https://img.shields.io/badge/license-PolyForm%20Strict%201.0.0-lightgrey"></a>
+  <a href="https://coderabbit.ai"><img alt="CodeRabbit reviews" src="https://img.shields.io/coderabbit/prs/github/francoisgn/activity-cheatmap?label=CodeRabbit%20reviews&amp;labelColor=171717&amp;color=FF570A"></a>
+</p>
+
+## TL;DR
+
+- 🟢 Every day's shade is decided by the pattern: gradients, weekly rhythms, geometric shapes, text and pixel art, unlike random fillers.
+- 🟢 Commits are built locally in a separate repository with `git fast-import` (thousands in seconds, no network), then pushed in throttled batches to **your own empty repository**.
+- 🟠 GitHub only: GitLab counts pushes at push time, not commits at their date, so backdating cannot work there.
+- 🔴 Never creates the output repository, and never touches other branches on the remote.
 
 ```
         .-~~~-.
@@ -313,6 +344,22 @@ refuses to delete a directory it did not create.
 - For a private output repository, enable *Private contributions* in your profile settings.
 - GitHub can take a few minutes to refresh the graph.
 
+## Source map
+
+<!-- readme:begin sitemap -->
+```text
+cheatmap/        — the Python package: patterns, periods, plan, rendering, git operations, interactive menu, CLI
+tests/           — unit tests (python3 -m unittest discover -s tests)
+examples/        — pixel-art text file and YAML plans to start from
+.github/         — CI, Dependabot, funding
+pyproject.toml   — package metadata, Python 3.9+, the cheatmap command
+CONTRIBUTING.md  — how to contribute (permission to fork, checks, PR)
+SECURITY.md      — private vulnerability reporting
+LICENSE          — PolyForm Strict 1.0.0
+README.md        — this page
+```
+<!-- readme:end sitemap -->
+
 ## Development
 
 ```sh
@@ -321,6 +368,12 @@ pre-commit install      # ruff, YAML/TOML checks and unit tests on each commit
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+## Contributing
+
+Contributions are welcome: bug reports, ideas, new patterns or sprites, fixes. Forking to prepare an issue or a pull
+request is explicitly allowed by the licence; the rules are in [CONTRIBUTING.md](CONTRIBUTING.md). Report a
+vulnerability privately: [SECURITY.md](SECURITY.md).
 
 ## License
 
@@ -338,4 +391,6 @@ Versions published before this license change were released under MIT.
 
 If this made your graph smile, you can buy me a coffee:
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-francoisgn-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/francoisgn)
+<p align="center">
+  <a href="https://buymeacoffee.com/francoisgn"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-FFDD00?logo=buymeacoffee&amp;logoColor=black"></a>
+</p>

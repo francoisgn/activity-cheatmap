@@ -138,7 +138,7 @@ def social() -> str:
     left = 108
     right = left + graph_width()
     chips = "".join(
-        f"<span>{escape(chip)}</span>" for chip in ("pure Python", "previewed before any push", "GitHub only")
+        f"<span>{escape(chip)}</span>" for chip in ("pure Python", "preview before you push", "GitHub only")
     )
     return f"""<!doctype html>
 <html lang="en">

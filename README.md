@@ -1,9 +1,6 @@
-<!-- readme:banner slot: docs/assets/header.png (2560x720) to be made, house-style §2. Until then the README starts at the title. -->
-<!--
 <p align="center">
-  <img src="docs/assets/header.png" width="100%" alt="activity-cheatmap banner: a GitHub contribution graph drawn as pixel art">
+  <img src="docs/assets/header.png" width="100%" alt="activity-cheatmap banner: a year of GitHub contribution graph on which the green days spell HELLO and a heart in pixel letters">
 </p>
--->
 
 <h1 align="center">activity-cheatmap</h1>
 
@@ -351,6 +348,7 @@ refuses to delete a directory it did not create.
 cheatmap/        — the Python package: patterns, periods, plan, rendering, git operations, interactive menu, CLI
 tests/           — unit tests (python3 -m unittest discover -s tests)
 examples/        — pixel-art text file and YAML plans to start from
+docs/            — README banner and social preview, with their sources (docs/assets/src/)
 .github/         — CI, Dependabot, funding
 pyproject.toml   — package metadata, Python 3.9+, the cheatmap command
 CONTRIBUTING.md  — how to contribute (permission to fork, checks, PR)

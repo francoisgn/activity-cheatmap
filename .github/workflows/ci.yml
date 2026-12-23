@@ -16,7 +16,7 @@ jobs:
       - name: pre-commit (same hooks as local)
         run: pipx run pre-commit run --all-files --show-diff-on-failure
 
-  # Documentation-only pull requests (docs/, *.md) skip the test matrix. A push to main always runs it.
+  # Documentation-only pull requests (docs/, root *.md) skip the test matrix. A push to main always runs it.
   changes:
     runs-on: ubuntu-latest
     outputs:
@@ -33,7 +33,11 @@ jobs:
           code=true
           if [ "$EVENT" = pull_request ]; then
             files=$(git diff --name-only --no-renames HEAD^1 HEAD)
-            if [ -n "$files" ] && ! grep -qvE '^docs/|\.md$' <<<"$files"; then code=false; fi
+            # Only docs/ and the *.md of the root: elsewhere a .md may be a test fixture or a resource.
+            if [ -n "$files" ]; then
+              rc=0; grep -qvE '^docs/|^[^/]*\.md$' <<<"$files" || rc=$?
+              if [ "$rc" -eq 1 ]; then code=false; fi   # 1: no other file; 2 is a grep error, test
+            fi
           fi
           echo "code=$code" | tee -a "$GITHUB_OUTPUT"
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the README visuals: writes the two sources from the package's own pattern engine
 # (gen-visuals.py), then renders them with headless Chrome:
-#   docs/assets/header.svg          -> docs/assets/header.png          (2560 x 720, transparent corners)
+#   docs/assets/banner.svg          -> docs/assets/banner.png          (2560 x 720, transparent corners)
 #   docs/assets/social-preview.html -> docs/assets/social-preview.png  (1280 x 640)
 # No network needed: the font (JetBrains Mono) is embedded in both sources.
 # Usage: docs/assets/src/render-visuals.sh        (CHROME=/path/to/chrome for another browser)
@@ -30,5 +30,5 @@ shot() { # shot <source> <png> <width> <height> <scale> [extra flag]
   echo "ok: $2"
 }
 
-shot header.svg header.png 1280 360 2 --default-background-color=00000000
+shot banner.svg banner.png 1280 360 2 --default-background-color=00000000
 shot social-preview.html social-preview.png 1280 640 1

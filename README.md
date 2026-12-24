@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/header.png" width="100%" alt="activity-cheatmap banner: a year of GitHub contribution graph on which the green days spell HELLO and a heart in pixel letters">
+  <img src="docs/assets/banner.png" width="100%" alt="activity-cheatmap banner: a year of GitHub contribution graph on which the green days spell HELLO and a heart in pixel letters">
 </p>
 
 <h1 align="center">activity-cheatmap</h1>

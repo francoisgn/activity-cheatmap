@@ -61,17 +61,54 @@ Fri · █ · █ · █ · █ · · · · █ · █ · █ · █ · · · ·
 
 ## How it works
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/functional-dark.svg">
+    <img src="docs/diagrams/functional.svg" width="100%" alt="Path of a pattern: you describe it in the menu, on the command line or in YAML; the plan is checked against the account creation date, or refused; it is previewed in the terminal, next to your current graph on request; the output repository is checked, and the run stops on no access, foreign commits or an unconfirmed rewrite; commits are built locally, pushed in batches to your output repository, and your contribution graph shows the pattern">
+  </picture>
+</p>
+
 1. You describe a **plan**: periods + pattern, from the menu, CLI options or a YAML file.
-2. The result is previewed in the terminal, optionally next to your current
-   graph (before / after).
-3. The commits are created **locally** in a separate repository (`out/<repo>`)
+2. The plan is checked and turned into one level (0 to 4) per day. An invalid pattern or option, or periods that
+   overlap, are refused with the reason. The creation date of your account, read from GitHub's public API when your
+   login is known, removes the days that would never show.
+3. The result is previewed in the terminal, optionally next to your current
+   graph (before / after). A dry run ends here.
+4. The output repository is checked. An existing drawing is kept, except the periods you draw again (or all of it with
+   `--force`). The run stops with nothing pushed if the repository is not accessible, if it holds commits that the
+   tool did not make (unless `--force`), or if you do not confirm a rewrite.
+5. The commits are created **locally** in a separate repository (`out/<repo>`)
    with `git fast-import`: a few seconds for thousands of commits, no network.
-4. The history is pushed to **your own empty repository**, in throttled batches.
+6. The history is pushed to **your own empty repository**, oldest first, in throttled batches. Your contribution
+   graph then shows the pattern.
 
 The tool (this repo) and the fake commits (your output repo) stay separate.
 **The output repository must already exist**: the tool never creates it.
 Create it empty (no README), private is fine, at <https://github.com/new> or with
 `gh repo create cheatmap-output --private`.
+
+### What it is made of
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/architecture-dark.svg">
+    <img src="docs/diagrams/architecture.svg" width="100%" alt="The cheatmap package: menu.py runs the same command line as cli.py, which calls plan, periods and config, render and ui, github.py and gitops.py; the plan asks patterns, font and sprites for a level per day; github.py reads GitHub's profile page and public API; gitops.py builds a local repository in out, which fetches from and pushes to your output repository; the CI workflow runs the tests, which check the package">
+  </picture>
+</p>
+
+| Part | Role | Works with |
+|---|---|---|
+| `cheatmap/menu.py` | interactive menu, opened when the tool is run without options | runs the same command line through `cli.py` |
+| `cheatmap/cli.py` | reads the command line and runs the steps in order | every module below |
+| `plan.py`, `periods.py`, `config.py` | the plan, its dates, YAML files | ask the patterns for a level for each day |
+| `patterns.py`, `font.py`, `sprites.py` | gradients, shapes, text and pixel art | called by `plan.py` |
+| `render.py`, `ui.py` | preview and status lines in the terminal | called by `cli.py` |
+| `github.py` | reads public data without a token | GitHub's public profile page and API |
+| `gitops.py` | calls the `git` installed on your machine: build, fetch, throttled push | `out/<repo>` on your machine, then your output repository on GitHub |
+| `tests/` | unit tests, no network | check the package |
+| `.github/workflows/ci.yml` | pre-commit hooks, and the tests on Linux, macOS and Windows | runs `tests/`, except on documentation-only pull requests |
+
+Diagram sources: [docs/diagrams/](docs/diagrams/README.md).
 
 ## Requirements
 
@@ -348,7 +385,7 @@ refuses to delete a directory it did not create.
 cheatmap/        — the Python package: patterns, periods, plan, rendering, git operations, interactive menu, CLI
 tests/           — unit tests (python3 -m unittest discover -s tests)
 examples/        — pixel-art text file and YAML plans to start from
-docs/            — README banner and social preview, with their sources (docs/assets/src/)
+docs/            — README banner and social preview (docs/assets/), diagrams (docs/diagrams/), with their sources
 .github/         — CI, Dependabot, funding
 pyproject.toml   — package metadata, Python 3.9+, the cheatmap command
 CONTRIBUTING.md  — how to contribute (permission to fork, checks, PR)

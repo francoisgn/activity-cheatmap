@@ -2,7 +2,7 @@
 
 ## Header and social preview (`docs/assets/`)
 
-`header.svg` is the source of `header.png` (README banner, 2560×720, 2x) and `social-preview.html` the source of
+`banner.svg` is the source of `banner.png` (README banner, 2560×720, 2x) and `social-preview.html` the source of
 `social-preview.png` (1280×640, uploaded by hand in Settings → General → Social preview). Both sources are
 generated: do not edit them, change `gen-visuals.py`.
 
@@ -14,7 +14,7 @@ generated: do not edit them, change `gen-visuals.py`.
 - `JetBrainsMono-latin.woff2`: latin subset of JetBrains Mono, embedded in both sources as a `data:` URI, so the
   render needs no installed font and no network. The font is **not** under this repository's licence: it is
   Copyright 2020 The JetBrains Mono Project Authors, under the SIL Open Font License 1.1, whose text is in
-  [`OFL.txt`](OFL.txt) next to it. The same holds for the copies embedded in `header.svg` and
+  [`OFL.txt`](OFL.txt) next to it. The same holds for the copies embedded in `banner.svg` and
   `social-preview.html`.
 - `render-visuals.sh` runs the generator, then exports the two PNGs with headless Chrome.
 

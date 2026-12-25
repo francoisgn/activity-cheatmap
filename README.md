@@ -16,7 +16,7 @@
 <p align="center"><sub>English &nbsp;|&nbsp; license <a href="LICENSE">PolyForm Strict 1.0.0</a></sub></p>
 
 <p align="center">
-  <a href=".github/workflows/ci.yml"><img alt="CI" src="https://github.com/francoisgn/activity-cheatmap/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="actions/workflows/ci.yml"><img alt="CI" src="https://github.com/francoisgn/activity-cheatmap/actions/workflows/ci.yml/badge.svg"></a>
   <a href="pyproject.toml"><img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&amp;logoColor=white"></a>
   <a href="LICENSE"><img alt="license PolyForm Strict 1.0.0" src="https://img.shields.io/badge/license-PolyForm%20Strict%201.0.0-lightgrey"></a>
   <a href="https://coderabbit.ai"><img alt="CodeRabbit reviews" src="https://img.shields.io/coderabbit/prs/github/francoisgn/activity-cheatmap?label=CodeRabbit%20reviews&amp;labelColor=171717&amp;color=FF570A"></a>
@@ -106,7 +106,7 @@ Create it empty (no README), private is fine, at <https://github.com/new> or wit
 | `github.py` | reads public data without a token | GitHub's public profile page and API |
 | `gitops.py` | calls the `git` installed on your machine: build, fetch, throttled push | `out/<repo>` on your machine, then your output repository on GitHub |
 | `tests/` | unit tests, no network | check the package |
-| `.github/workflows/ci.yml` | pre-commit hooks, and the tests on Linux, macOS and Windows | runs `tests/`, except on documentation-only pull requests |
+| `.github/workflows/ci.yml` | pre-commit hooks, and the tests on Linux, macOS and Windows | the OS matrix runs `tests/`, except on documentation-only pull requests; the `pre-commit` job runs the unit tests on every pull request |
 
 Diagram sources: [docs/diagrams/](docs/diagrams/README.md).
 
@@ -363,7 +363,7 @@ a commit on its date, whatever its place in the history, so:
 | with `--force` | the whole drawing is replaced by the new plan (confirmation) | yes |
 
 The existing drawing is read with one `git fetch`. If the remote holds commits
-that the tool did not create (a README…), it refuses to rebuild: use an empty
+that the tool did not create (a README…), it refuses to rebuild or append: use an empty
 repository, or `--force`. Other branches on the remote are never touched.
 
 The local output (`out/<repo>`, or `--workdir`) is rebuilt on each run; the tool

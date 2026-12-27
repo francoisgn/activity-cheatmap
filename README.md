@@ -429,3 +429,6 @@ If this made your graph smile, you can buy me a coffee:
 <p align="center">
   <a href="https://buymeacoffee.com/francoisgn"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-FFDD00?logo=buymeacoffee&amp;logoColor=black"></a>
 </p>
+
+Before opening an issue about a pattern, try the same plan with `--dry-run` and include the command you ran, your Python version, and your operating system. Please remove any tokens or private repository names from the output first.
+
